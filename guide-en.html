@@ -521,9 +521,11 @@
     <p>Mastering your Python environments means mastering your machine. Conda lets you isolate each project with its own dependencies, no conflicts. Essential as soon as you're running multiple tools.</p>
 
     <h3>2. llama.cpp — Local LLMs</h3>
-    <p>The LLM server I run in production: it loads a GGUF model on the GPU, serves it over HTTP, and turns a JSON schema into a grammar the model has to follow (more on that below).</p>
+    <p>The LLM server I run in production: it loads a GGUF model on the GPU, serves it over HTTP, and turns a JSON schema into a grammar the model has to follow (more on that below).</p>
+
     <ul class="feature-list">
-      <li><strong>Gemma 4 12B (QAT)</strong> — Google's 12B in a build trained to survive 4-bit quantization. What every one of my accounts runs on today: it fits a 12 GB card with a long context. On my RTX 4070 it writes at <strong>~93 tokens per second</strong>, thanks to a small "MTP draft" model that proposes tokens ahead (speculative decoding) — a whole post, reasoning included, in about 40 seconds.</li>
+      <li><strong>Gemma 4 12B (QAT)</strong> — Google's 12B in a build trained to survive 4-bit quantization. What every one of my accounts runs on today: it fits a 12 GB card with a long context. On my RTX 4070 it writes at <strong>~93 tokens per second</strong>, thanks to a small "MTP draft" model that proposes tokens ahead (speculative decoding) — a whole post, reasoning included, in about 40 seconds.</li>
+
     </ul>
     <div class="callout">
       <strong>You need less model than you think.</strong> My most demanding account — scrape an article, then write a caption, several segment texts, an image prompt per segment, a motion prompt and a music prompt — runs on a <strong>12B in a 4-bit build</strong>, not on the 35B. Once you constrain the output shape properly, parameter count stops being the bottleneck. That is good news for your VRAM budget.
@@ -541,7 +543,8 @@
     <p><strong>Video:</strong></p>
     <ul class="feature-list">
       <li><strong>MiniMax H3</strong> — My go-to for animation, and the biggest jump I've seen in this category. <strong>15-second clips with a synchronized audio track generated in the same pass</strong>.</li>
-      <li><strong>Wan 2.2</strong> — Still excellent for pure, silent motion: remarkable movement quality and temporal consistency, within the 5 seconds it was trained on. Ask for longer and you get two windows that don't agree at the seam.</li>
+      <li><strong>Wan 2.2</strong> — Still excellent for pure, silent motion: remarkable movement quality and temporal consistency, within the 5 seconds it was trained on. Ask for longer and you get two windows that don't agree at the seam.</li>
+
     </ul>
     <div class="callout">
       <strong>How I actually use them:</strong> MiniMax H3 by default — I keep the full 15 seconds and its native audio, and add background music underneath it. With Pika H3 Flex — a six-step distillation released as an adapter — that's roughly 9 minutes of GPU per clip on my 4070, and those jobs run during the day; the unaccelerated pass (~19 minutes) stays for the rare generation that needs it. When I need volume rather than polish I switch to Wan 2.2 (~3 minutes a clip); that clip is short and silent, so I mirror it into a ping-pong loop and the generated music becomes the only soundtrack.
@@ -568,7 +571,8 @@
       <li><strong>Publishing</strong> — scheduling, multi-account management, platform-adapted formats, posting to Instagram, Facebook and Threads from the same payload — posts, carousels, reels and Stories, including a Story-only publication</li>
       <li><strong>News monitoring</strong> — sources scraped, articles about the same event grouped into one topic, one post per event, follow-ups when the story moves</li>
       <li><strong>Serialized storytelling</strong> — a fictional account run as a serial: each post is the next chapter, with the world's memory kept between episodes (arc, scene and lore-update passes, canon decided at publish time), and audience themes pulled from comments steer the next scene</li>
-      <li><strong>Story Studio</strong> — the video side of the serial: every set and object gets a reference image, validated once and reused by every scene, so the same bar and the same corridor come back episode after episode; each scene becomes one 15-second amateur-style video by default, up to four when the moment needs it</li>
+      <li><strong>Story Studio</strong> — the video side of the serial: every set and object gets a reference image, validated once and reused by every scene, so the same bar and the same corridor come back episode after episode; each scene becomes one 15-second amateur-style video by default, up to four when the moment needs it</li>
+
       <li><strong>Performance feedback</strong> — each post's views are traced back to the exact version of the prompt template that wrote it, so templates improve from what actually worked</li>
     </ul>
 
@@ -633,11 +637,20 @@
     <div class="section-label" style="margin-top:1.5rem">Go further — paid guides</div>
     <p style="font-size:.85rem;opacity:.75;margin:.25rem 0 .75rem">Each guide comes in HTML, PDF and a Markdown edition you can hand straight to your coding agent.</p>
 
+    <a href="https://github.com/Hentrax/local-ai-maker" class="link-card" target="_blank" rel="noopener">
+      <div class="card-icon icon-amber">🧩</div>
+      <div class="card-text">
+        <div class="card-title">Local AI Maker · free</div>
+        <div class="card-desc">Open-source app: installs the stack and turns one template into one publication on your GPU</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
     <a href="https://localaisetup.gumroad.com/l/local-ai-pipeline" class="link-card" target="_blank" rel="noopener">
       <div class="card-icon icon-purple">🛠️</div>
       <div class="card-text">
-        <div class="card-title">Core Guide · $39</div>
-        <div class="card-desc">The engine: local models on one ordinary GPU, the job queue, publishing, hardware</div>
+        <div class="card-title">Core Guide · $49</div>
+        <div class="card-desc">From one template to an automated account: templates that get seen, the job queue on one GPU, scheduled publishing</div>
       </div>
       <div class="card-arrow">↗</div>
     </a>
@@ -660,20 +673,12 @@
       <div class="card-arrow">↗</div>
     </a>
 
-    <a href="https://localaisetup.gumroad.com/l/local-ai-reach-playbook" class="link-card" target="_blank" rel="noopener">
-      <div class="card-icon icon-amber">📈</div>
-      <div class="card-text">
-        <div class="card-title">Reach Playbook · $19</div>
-        <div class="card-desc">What actually gets seen, prompt-template rules, and the feedback loop behind ~60k views a month</div>
-      </div>
-      <div class="card-arrow">↗</div>
-    </a>
 
     <a href="https://localaisetup.gumroad.com/l/local-ai-complete-bundle" class="link-card" target="_blank" rel="noopener">
       <div class="card-icon icon-purple">📦</div>
       <div class="card-text">
-        <div class="card-title">Complete Bundle · $129</div>
-        <div class="card-desc">All four guides, ~30% off</div>
+        <div class="card-title">Complete Bundle · $119</div>
+        <div class="card-desc">All three guides, ~25% off</div>
       </div>
       <div class="card-arrow">↗</div>
     </a>
