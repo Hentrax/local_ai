@@ -395,7 +395,7 @@
   </div>
 
   <header class="header">
-    <div class="badge">Free Guide · Updated November 2026</div>
+    <div class="badge">Free Guide · Updated December 2026</div>
     <h1>Run AI Locally</h1>
     <p>Everything I use to generate images, video, and text on my own machine — with zero cloud, zero subscription, and zero censorship.</p>
   </header>
@@ -477,7 +477,7 @@
       </a>
     </div>
 
-    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">All links are Amazon affiliate — price is identical for you. The RTX 5060 Ti sells for about $770–850 new in November 2026 (it launched at $429) — still the cheapest new 16 GB card. The RTX 5090 is no longer sold directly by NVIDIA; street prices have been 3.7–4.3× MSRP, so treat it as a halo card, not a value buy.</p>
+    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">All links are Amazon affiliate — price is identical for you. The RTX 5060 Ti sells for about $720–860 new in November 2026 (it launched at $429) — still the cheapest new 16 GB card. The RTX 5090 is no longer sold directly by NVIDIA; street prices have been 3.7–4.3× MSRP, so treat it as a halo card, not a value buy.</p>
 
     <h3>RAM</h3>
     <div class="hw-grid">
@@ -524,11 +524,11 @@
     <p>The LLM server I run in production: it loads a GGUF model on the GPU, serves it over HTTP, and turns a JSON schema into a grammar the model has to follow (more on that below).</p>
 
     <ul class="feature-list">
-      <li><strong>Gemma 4 12B (QAT)</strong> — Google's 12B in a build trained to survive 4-bit quantization. What every one of my accounts runs on today: it fits a 12 GB card with a long context. On my RTX 4070 it writes at <strong>~93 tokens per second</strong>, thanks to a small "MTP draft" model that proposes tokens ahead (speculative decoding) — a whole post, reasoning included, in about 40 seconds.</li>
+      <li><strong>Qwen4 35B-A3B</strong> — a mixture-of-experts model: 35 billion parameters, only 3 billion active for each token. What every one of my accounts runs on today, and it writes clearly better than the 12B I used before. Its experts sit in system RAM and the rest on the card, so it runs on my 12 GB RTX 4070: four posts written at once, at up to <strong>~100 tokens per second</strong> in total.</li>
 
     </ul>
     <div class="callout">
-      <strong>You need less model than you think.</strong> My most demanding account — scrape an article, then write a caption, several segment texts, an image prompt per segment, a motion prompt and a music prompt — runs on a <strong>12B in a 4-bit build</strong>, not on the 35B. Once you constrain the output shape properly, parameter count stops being the bottleneck. That is good news for your VRAM budget.
+      <strong>A big model on a small card.</strong> A mixture-of-experts model only reads the few experts each token needs, so most of its weights can stay in system RAM: a 35B model writes on a 12 GB card. Count on 32 GB of RAM at least, and write in batches — that is where the speed comes from.
     </div>
 
     <h3>3. ComfyUI — Images & Video With Full Control</h3>
@@ -687,7 +687,7 @@
 
   <footer class="footer">
     <p>Hardware links = Amazon affiliates · Price is the same for you<br>
-    Also available in <a href="guide-fr.html">French</a> · <a href="index.html">← Back to hub</a> · Updated November 2026</p>
+    Also available in <a href="guide-fr.html">French</a> · <a href="index.html">← Back to hub</a> · Updated December 2026</p>
   </footer>
 
 </div>

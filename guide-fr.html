@@ -245,7 +245,7 @@
   </div>
 
   <header class="header">
-    <div class="badge">Guide Gratuit · Mis à jour novembre 2026</div>
+    <div class="badge">Guide Gratuit · Mis à jour décembre 2026</div>
     <h1>IA en Local</h1>
     <p>Tout ce que j'utilise pour générer images, vidéos et textes sur ma propre machine — zéro Cloud, zéro abonnement, zéro censure.</p>
   </header>
@@ -327,7 +327,7 @@
       </a>
     </div>
 
-    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">Liens Amazon affiliés — le prix est identique pour vous. La RTX 5060 Ti se vend environ 770 à 850 $ neuve en novembre 2026 (429 $ à sa sortie) — toujours la carte 16 Go neuve la moins chère. La RTX 5090 n'est plus vendue directement par NVIDIA ; son prix réel a atteint 3,7 à 4,3 fois le MSRP ; c'est une carte halo, pas un achat valeur.</p>
+    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">Liens Amazon affiliés — le prix est identique pour vous. La RTX 5060 Ti se vend environ 720 à 860 $ neuve en novembre 2026 (429 $ à sa sortie) — toujours la carte 16 Go neuve la moins chère. La RTX 5090 n'est plus vendue directement par NVIDIA ; son prix réel a atteint 3,7 à 4,3 fois le MSRP ; c'est une carte halo, pas un achat valeur.</p>
 
     <h3>RAM</h3>
     <div class="hw-grid">
@@ -374,11 +374,11 @@
     <p>Le serveur de LLM que je fais tourner en production : il charge un modèle GGUF sur le GPU, le sert en HTTP, et transforme un schéma JSON en une grammaire que le modèle est obligé de suivre (voir plus bas).</p>
 
     <ul class="feature-list">
-      <li><strong>Gemma 4 12B (QAT)</strong> — Le 12B de Google dans une version entraînée pour supporter la quantification 4 bits. C'est lui qui fait tourner tous mes comptes aujourd'hui : il tient sur une carte de 12 Go avec un long contexte. Sur ma RTX 4070, il écrit à <strong>~93 tokens par seconde</strong>, grâce à un petit modèle « brouillon MTP » qui propose des tokens d'avance (décodage spéculatif) — une publication entière, raisonnement compris, en une quarantaine de secondes.</li>
+      <li><strong>Qwen4 35B-A3B</strong> — un modèle à mélange d'experts : 35 milliards de paramètres, dont seulement 3 milliards actifs pour chaque token. C'est lui qui fait tourner tous mes comptes aujourd'hui, et il écrit nettement mieux que le 12B que j'utilisais avant. Ses experts restent en mémoire vive, le reste sur la carte : il tourne donc sur ma RTX 4070 de 12 Go, quatre publications écrites à la fois, jusqu'à <strong>~100 tokens par seconde</strong> au total.</li>
 
     </ul>
     <div class="callout">
-      <strong>Il vous faut un modèle plus petit que vous ne le croyez.</strong> Mon compte le plus exigeant — scraper un article, puis écrire une légende, plusieurs textes de segments, un prompt image par segment, un prompt de mouvement et un prompt musique — tourne sur un <strong>12B en 4 bits</strong>, pas sur le 35B. Dès que la forme de la sortie est correctement contrainte, le nombre de paramètres cesse d'être le facteur limitant. Bonne nouvelle pour votre budget VRAM.
+      <strong>Un gros modèle sur une petite carte.</strong> Un modèle à mélange d'experts ne lit que les quelques experts dont chaque token a besoin : la plupart de ses poids peuvent rester en mémoire vive, et un modèle de 35B écrit sur une carte de 12 Go. Comptez au moins 32 Go de RAM, et écrivez par lots : c'est là que se trouve la vitesse.
     </div>
 
     <h3>3. ComfyUI — Images & Vidéo avec contrôle total</h3>
@@ -537,7 +537,7 @@
 
   <footer class="footer">
     <p>Liens hardware = affiliés Amazon · Le prix est identique pour vous<br>
-    Aussi disponible en <a href="guide-en.html">anglais</a> · <a href="index.html">← Retour au hub</a> · Mis à jour novembre 2026</p>
+    Aussi disponible en <a href="guide-en.html">anglais</a> · <a href="index.html">← Retour au hub</a> · Mis à jour décembre 2026</p>
   </footer>
 
 </div>
