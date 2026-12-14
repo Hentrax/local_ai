@@ -245,10 +245,15 @@
   </div>
 
   <header class="header">
-    <div class="badge">Guide Gratuit · Mis à jour novembre 2026</div>
+    <div class="badge">Guide Gratuit · Mis à jour décembre 2026</div>
     <h1>IA en Local</h1>
     <p>Tout ce que j'utilise pour générer images, vidéos et textes sur ma propre machine — zéro Cloud, zéro abonnement, zéro censure.</p>
   </header>
+
+  <div class="callout" style="margin-bottom:2rem;border-color:var(--accent)">
+    <strong>✦ Le raccourci : Local AI Maker</strong> — une application Windows gratuite et open source qui installe tout ce que décrit ce guide (ComfyUI, llama.cpp, ffmpeg, les modèles) aux versions testées, puis transforme un template prêt à l'emploi en vraie publication sur votre GPU : légende, image, vidéo de 15 secondes avec le son, musique. Elle ne publie jamais rien. <a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);font-weight:600">⬇ La télécharger — gratuit</a> · <a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent)">code source sur GitHub</a>. Envie de comprendre chaque brique ? L'installation manuelle suit.
+  </div>
+
 
 
   <!-- POURQUOI -->
@@ -327,7 +332,7 @@
       </a>
     </div>
 
-    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">Liens Amazon affiliés — le prix est identique pour vous. La RTX 5060 Ti se vend environ 770 à 850 $ neuve en novembre 2026 (429 $ à sa sortie) — toujours la carte 16 Go neuve la moins chère. La RTX 5090 n'est plus vendue directement par NVIDIA ; son prix réel a atteint 3,7 à 4,3 fois le MSRP ; c'est une carte halo, pas un achat valeur.</p>
+    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">Liens Amazon affiliés — le prix est identique pour vous. La RTX 5060 Ti se vend environ 720 à 860 $ neuve en novembre 2026 (429 $ à sa sortie) — toujours la carte 16 Go neuve la moins chère. La RTX 5090 n'est plus vendue directement par NVIDIA ; son prix réel a atteint 3,7 à 4,3 fois le MSRP ; c'est une carte halo, pas un achat valeur.</p>
 
     <h3>RAM</h3>
     <div class="hw-grid">
@@ -371,12 +376,14 @@
     <p>Maîtriser ses environnements Python, c'est maîtriser sa machine. Conda permet d'isoler chaque projet avec ses dépendances sans conflits. Incontournable dès qu'on fait tourner plusieurs outils.</p>
 
     <h3>2. llama.cpp — LLM en local</h3>
-    <p>Le serveur de LLM que je fais tourner en production : il charge un modèle GGUF sur le GPU, le sert en HTTP, et transforme un schéma JSON en une grammaire que le modèle est obligé de suivre (voir plus bas).</p>
+    <p>Le serveur de LLM que je fais tourner en production : il charge un modèle GGUF sur le GPU, le sert en HTTP, et transforme un schéma JSON en une grammaire que le modèle est obligé de suivre (voir plus bas).</p>
+
     <ul class="feature-list">
-      <li><strong>Gemma 4 12B (QAT)</strong> — Le 12B de Google dans une version entraînée pour supporter la quantification 4 bits. C'est lui qui fait tourner tous mes comptes aujourd'hui : il tient sur une carte de 12 Go avec un long contexte. Sur ma RTX 4070, il écrit à <strong>~93 tokens par seconde</strong>, grâce à un petit modèle « brouillon MTP » qui propose des tokens d'avance (décodage spéculatif) — une publication entière, raisonnement compris, en une quarantaine de secondes.</li>
+      <li><strong>Qwen4 35B-A3B</strong> — un modèle à mélange d'experts : 35 milliards de paramètres, dont seulement 3 milliards actifs pour chaque token. C'est lui qui fait tourner tous mes comptes aujourd'hui, et il écrit nettement mieux que le 12B que j'utilisais avant. Ses experts restent en mémoire vive, le reste sur la carte : il tourne donc sur ma RTX 4070 de 12 Go, quatre publications écrites à la fois, jusqu'à <strong>~100 tokens par seconde</strong> au total.</li>
+
     </ul>
     <div class="callout">
-      <strong>Il vous faut un modèle plus petit que vous ne le croyez.</strong> Mon compte le plus exigeant — scraper un article, puis écrire une légende, plusieurs textes de segments, un prompt image par segment, un prompt de mouvement et un prompt musique — tourne sur un <strong>12B en 4 bits</strong>, pas sur le 35B. Dès que la forme de la sortie est correctement contrainte, le nombre de paramètres cesse d'être le facteur limitant. Bonne nouvelle pour votre budget VRAM.
+      <strong>Un gros modèle sur une petite carte.</strong> Un modèle à mélange d'experts ne lit que les quelques experts dont chaque token a besoin : la plupart de ses poids peuvent rester en mémoire vive, et un modèle de 35B écrit sur une carte de 12 Go. Comptez au moins 32 Go de RAM, et écrivez par lots : c'est là que se trouve la vitesse.
     </div>
 
     <h3>3. ComfyUI — Images & Vidéo avec contrôle total</h3>
@@ -391,7 +398,8 @@
     <p><strong>Vidéo :</strong></p>
     <ul class="feature-list">
       <li><strong>MiniMax H3</strong> — Ma référence pour l'animation, et le plus gros bond que j'aie vu dans cette catégorie. <strong>Des clips de 15 secondes avec une piste audio synchronisée générée dans la même passe</strong>.</li>
-      <li><strong>Wan 2.2</strong> — Toujours excellent pour le mouvement pur et silencieux : qualité de mouvement remarquable et cohérence temporelle, dans les 5 secondes sur lesquelles il a été entraîné. Au-delà, il génère deux fenêtres qui ne se raccordent pas.</li>
+      <li><strong>Wan 2.2</strong> — Toujours excellent pour le mouvement pur et silencieux : qualité de mouvement remarquable et cohérence temporelle, dans les 5 secondes sur lesquelles il a été entraîné. Au-delà, il génère deux fenêtres qui ne se raccordent pas.</li>
+
     </ul>
     <div class="callout">
       <strong>Comment je les utilise vraiment :</strong> MiniMax H3 par défaut — je conserve les 15 secondes et son audio natif, et j'ajoute la musique de fond en dessous. Avec Pika H3 Flex — une distillation en six pas publiée comme adaptateur —, c'est environ 9 minutes de GPU par clip sur ma 4070, et ces travaux tournent de jour ; la passe non accélérée (~19 minutes) reste pour la rare génération qui en a besoin. Quand il me faut du volume plutôt que du soin, je bascule sur Wan 2.2 (~3 minutes par clip) ; ce clip est court et muet, alors je le passe en boucle ping-pong et la musique générée devient la seule bande-son.
@@ -414,11 +422,12 @@
     <p>Ce que j'ai automatisé dans mon workflow :</p>
     <ul class="feature-list">
       <li><strong>Génération de contenu</strong> — un seul appel LLM renvoie tous les prompts du post (légende, image, mouvement, musique) → génération ComfyUI</li>
-      <li><strong>Post-production</strong> — voix TTS, musique de fond, sous-titres karaoké, reels multi-plans (une image par paragraphe, avec transitions)</li>
+      <li><strong>Post-production</strong> — musique de fond, boucles sans couture, carrousels assemblés avec leur texte</li>
       <li><strong>Publication</strong> — scheduling, multi-comptes, formats adaptés par plateforme, publication sur Instagram, Facebook et Threads depuis le même payload — posts, carousels, reels et Stories, y compris une publication en Story seule</li>
       <li><strong>Veille</strong> — sources collectées, articles d'un même événement regroupés en un sujet, une publication par événement, des suites quand l'actualité bouge</li>
-      <li><strong>Histoire feuilleton</strong> — un compte fictif piloté comme une série : chaque post est le chapitre suivant, la mémoire du monde est conservée entre les épisodes (arc, scène et mise à jour du lore, canon décidé à la mise en file), et les thèmes du public tirés des commentaires orientent la scène suivante</li>
-      <li><strong>Story Studio</strong> — le versant vidéo du feuilleton : chaque décor et chaque objet reçoit une image de référence, validée une fois puis réutilisée par toutes les scènes, si bien que le même bar et le même couloir reviennent d'un épisode à l'autre ; chaque scène devient une vidéo de 15 secondes au style amateur par défaut, jusqu'à quatre quand le moment l'exige</li>
+      <li><strong>Histoire feuilleton</strong> — un compte fictif piloté comme une série : chaque post est le chapitre suivant, la mémoire du monde est conservée entre les épisodes, un arc et un plan pour chaque semaine, et un contrôle de cohérence avant tout envoi</li>
+      <li><strong>Les mêmes lieux et visages</strong> — le versant vidéo du feuilleton : chaque décor et chaque objet reçoit une image de référence, validée une fois puis réutilisée par toutes les scènes, si bien que le même bar et le même couloir reviennent d'un épisode à l'autre ; chaque scène devient une vidéo de 15 secondes au style amateur par défaut, jusqu'à quatre quand le moment l'exige</li>
+
       <li><strong>Retour de performance</strong> — les vues de chaque post sont rattachées à la version exacte du template de prompt qui l'a écrit, pour que les templates progressent d'après ce qui a vraiment marché</li>
     </ul>
 
@@ -446,12 +455,8 @@
   <section class="section">
     <div class="section-title"><span class="icon">🚀</span> Par où commencer ?</div>
 
-    <h3>La voie rapide — Pinokio</h3>
-    <p><a href="https://pinokio.computer/" style="color:var(--accent);">Pinokio</a> installe les outils IA en un clic. Idéal pour tester ComfyUI sans toucher à une ligne de commande.</p>
-    <ul class="feature-list">
-      <li><strong>ComfyUI</strong> — génération d'images</li>
-      <li><strong>wan2gp</strong> — optimise la VRAM pour les générations vidéo Wan 2.2, parfait pour débuter</li>
-    </ul>
+    <h3>La voie rapide — Local AI Maker</h3>
+    <p><a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);">Local AI Maker</a> installe d'un coup ComfyUI, llama.cpp, ffmpeg et les modèles d'un template, aux versions testées ensemble, sans ligne de commande — puis génère une première publication pour voir toute la chaîne fonctionner. Gratuit et open source (<a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent);">code sur GitHub</a>).</p>
 
     <h3>La voie pro — Installation manuelle</h3>
     <p>Clonez les dépôts directement depuis GitHub pour un contrôle total sur les versions et les optimisations.</p>
@@ -483,11 +488,20 @@
     <div class="section-label" style="margin-top:1.5rem">Aller plus loin — guides payants</div>
     <p style="font-size:.85rem;opacity:.75;margin:.25rem 0 .75rem">Chaque guide est livré en HTML, en PDF et en édition Markdown à donner directement à votre agent de code (en anglais).</p>
 
+    <a href="https://github.com/Hentrax/local-ai-maker" class="link-card" target="_blank" rel="noopener">
+      <div class="card-icon icon-amber">🧩</div>
+      <div class="card-text">
+        <div class="card-title">Local AI Maker · gratuit</div>
+        <div class="card-desc">Application open source : installe tout et transforme un template en une publication sur votre GPU</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
     <a href="https://localaisetup.gumroad.com/l/local-ai-pipeline" class="link-card" target="_blank" rel="noopener">
       <div class="card-icon icon-purple">🛠️</div>
       <div class="card-text">
-        <div class="card-title">Core Guide · 39 $</div>
-        <div class="card-desc">Le moteur : modèles locaux sur un GPU ordinaire, la file de jobs, la publication, le matériel</div>
+        <div class="card-title">Core Guide · 49 $</div>
+        <div class="card-desc">D'un template à un compte automatisé : des templates qui sont vus, la file de jobs sur un GPU, la publication programmée</div>
       </div>
       <div class="card-arrow">↗</div>
     </a>
@@ -510,20 +524,12 @@
       <div class="card-arrow">↗</div>
     </a>
 
-    <a href="https://localaisetup.gumroad.com/l/local-ai-reach-playbook" class="link-card" target="_blank" rel="noopener">
-      <div class="card-icon icon-amber">📈</div>
-      <div class="card-text">
-        <div class="card-title">Reach Playbook · 19 $</div>
-        <div class="card-desc">Ce qui est vraiment vu, les règles des templates de prompt, et la boucle de retour derrière ~60 000 vues par mois</div>
-      </div>
-      <div class="card-arrow">↗</div>
-    </a>
 
     <a href="https://localaisetup.gumroad.com/l/local-ai-complete-bundle" class="link-card" target="_blank" rel="noopener">
       <div class="card-icon icon-purple">📦</div>
       <div class="card-text">
-        <div class="card-title">Complete Bundle · 129 $</div>
-        <div class="card-desc">Les quatre guides, environ 30 % moins cher</div>
+        <div class="card-title">Complete Bundle · 119 $</div>
+        <div class="card-desc">Les trois guides, environ 25 % moins cher</div>
       </div>
       <div class="card-arrow">↗</div>
     </a>
@@ -532,7 +538,7 @@
 
   <footer class="footer">
     <p>Liens hardware = affiliés Amazon · Le prix est identique pour vous<br>
-    Aussi disponible en <a href="guide-en.html">anglais</a> · <a href="index.html">← Retour au hub</a> · Mis à jour novembre 2026</p>
+    Aussi disponible en <a href="guide-en.html">anglais</a> · <a href="index.html">← Retour au hub</a> · Mis à jour décembre 2026</p>
   </footer>
 
 </div>

@@ -395,10 +395,15 @@
   </div>
 
   <header class="header">
-    <div class="badge">Free Guide · Updated November 2026</div>
+    <div class="badge">Free Guide · Updated December 2026</div>
     <h1>Run AI Locally</h1>
     <p>Everything I use to generate images, video, and text on my own machine — with zero cloud, zero subscription, and zero censorship.</p>
   </header>
+
+  <div class="callout" style="margin-bottom:2rem;border-color:var(--accent)">
+    <strong>✦ The shortcut: Local AI Maker</strong> — a free, open-source Windows app that installs everything this guide describes (ComfyUI, llama.cpp, ffmpeg, the models) at tested versions, then turns a ready-made template into a real post on your GPU: caption, image, 15-second video with sound, music. It never posts anywhere. <a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);font-weight:600">⬇ Download it — free</a> · <a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent)">source code on GitHub</a>. Prefer to understand each piece? The manual setup follows.
+  </div>
+
 
 
   <!-- WHY LOCAL -->
@@ -477,7 +482,7 @@
       </a>
     </div>
 
-    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">All links are Amazon affiliate — price is identical for you. The RTX 5060 Ti sells for about $770–850 new in November 2026 (it launched at $429) — still the cheapest new 16 GB card. The RTX 5090 is no longer sold directly by NVIDIA; street prices have been 3.7–4.3× MSRP, so treat it as a halo card, not a value buy.</p>
+    <p style="font-size:.82rem; color:var(--muted); margin-top:.25rem;">All links are Amazon affiliate — price is identical for you. The RTX 5060 Ti sells for about $720–860 new in November 2026 (it launched at $429) — still the cheapest new 16 GB card. The RTX 5090 is no longer sold directly by NVIDIA; street prices have been 3.7–4.3× MSRP, so treat it as a halo card, not a value buy.</p>
 
     <h3>RAM</h3>
     <div class="hw-grid">
@@ -521,12 +526,14 @@
     <p>Mastering your Python environments means mastering your machine. Conda lets you isolate each project with its own dependencies, no conflicts. Essential as soon as you're running multiple tools.</p>
 
     <h3>2. llama.cpp — Local LLMs</h3>
-    <p>The LLM server I run in production: it loads a GGUF model on the GPU, serves it over HTTP, and turns a JSON schema into a grammar the model has to follow (more on that below).</p>
+    <p>The LLM server I run in production: it loads a GGUF model on the GPU, serves it over HTTP, and turns a JSON schema into a grammar the model has to follow (more on that below).</p>
+
     <ul class="feature-list">
-      <li><strong>Gemma 4 12B (QAT)</strong> — Google's 12B in a build trained to survive 4-bit quantization. What every one of my accounts runs on today: it fits a 12 GB card with a long context. On my RTX 4070 it writes at <strong>~93 tokens per second</strong>, thanks to a small "MTP draft" model that proposes tokens ahead (speculative decoding) — a whole post, reasoning included, in about 40 seconds.</li>
+      <li><strong>Qwen4 35B-A3B</strong> — a mixture-of-experts model: 35 billion parameters, only 3 billion active for each token. What every one of my accounts runs on today, and it writes clearly better than the 12B I used before. Its experts sit in system RAM and the rest on the card, so it runs on my 12 GB RTX 4070: four posts written at once, at up to <strong>~100 tokens per second</strong> in total.</li>
+
     </ul>
     <div class="callout">
-      <strong>You need less model than you think.</strong> My most demanding account — scrape an article, then write a caption, several segment texts, an image prompt per segment, a motion prompt and a music prompt — runs on a <strong>12B in a 4-bit build</strong>, not on the 35B. Once you constrain the output shape properly, parameter count stops being the bottleneck. That is good news for your VRAM budget.
+      <strong>A big model on a small card.</strong> A mixture-of-experts model only reads the few experts each token needs, so most of its weights can stay in system RAM: a 35B model writes on a 12 GB card. Count on 32 GB of RAM at least, and write in batches — that is where the speed comes from.
     </div>
 
     <h3>3. ComfyUI — Images & Video With Full Control</h3>
@@ -541,7 +548,8 @@
     <p><strong>Video:</strong></p>
     <ul class="feature-list">
       <li><strong>MiniMax H3</strong> — My go-to for animation, and the biggest jump I've seen in this category. <strong>15-second clips with a synchronized audio track generated in the same pass</strong>.</li>
-      <li><strong>Wan 2.2</strong> — Still excellent for pure, silent motion: remarkable movement quality and temporal consistency, within the 5 seconds it was trained on. Ask for longer and you get two windows that don't agree at the seam.</li>
+      <li><strong>Wan 2.2</strong> — Still excellent for pure, silent motion: remarkable movement quality and temporal consistency, within the 5 seconds it was trained on. Ask for longer and you get two windows that don't agree at the seam.</li>
+
     </ul>
     <div class="callout">
       <strong>How I actually use them:</strong> MiniMax H3 by default — I keep the full 15 seconds and its native audio, and add background music underneath it. With Pika H3 Flex — a six-step distillation released as an adapter — that's roughly 9 minutes of GPU per clip on my 4070, and those jobs run during the day; the unaccelerated pass (~19 minutes) stays for the rare generation that needs it. When I need volume rather than polish I switch to Wan 2.2 (~3 minutes a clip); that clip is short and silent, so I mirror it into a ping-pong loop and the generated music becomes the only soundtrack.
@@ -564,11 +572,12 @@
     <p>What I've automated in my workflow:</p>
     <ul class="feature-list">
       <li><strong>Content generation</strong> — one LLM call returns every prompt the post needs (caption, image, motion, music) → ComfyUI generation</li>
-      <li><strong>Post-production</strong> — TTS voice-over, background music, karaoke subtitles, multi-shot reels (one image per paragraph, with transitions)</li>
+      <li><strong>Post-production</strong> — background music, seamless loops, carousels assembled with their text</li>
       <li><strong>Publishing</strong> — scheduling, multi-account management, platform-adapted formats, posting to Instagram, Facebook and Threads from the same payload — posts, carousels, reels and Stories, including a Story-only publication</li>
       <li><strong>News monitoring</strong> — sources scraped, articles about the same event grouped into one topic, one post per event, follow-ups when the story moves</li>
-      <li><strong>Serialized storytelling</strong> — a fictional account run as a serial: each post is the next chapter, with the world's memory kept between episodes (arc, scene and lore-update passes, canon decided at publish time), and audience themes pulled from comments steer the next scene</li>
-      <li><strong>Story Studio</strong> — the video side of the serial: every set and object gets a reference image, validated once and reused by every scene, so the same bar and the same corridor come back episode after episode; each scene becomes one 15-second amateur-style video by default, up to four when the moment needs it</li>
+      <li><strong>Serialized storytelling</strong> — a fictional account run as a serial: each post is the next chapter, with the world's memory kept between episodes, an arc and a plan for each week, and a coherence check before anything is sent</li>
+      <li><strong>The same places and faces</strong> — the video side of the serial: every set and object gets a reference image, validated once and reused by every scene, so the same bar and the same corridor come back episode after episode; each scene becomes one 15-second amateur-style video by default, up to four when the moment needs it</li>
+
       <li><strong>Performance feedback</strong> — each post's views are traced back to the exact version of the prompt template that wrote it, so templates improve from what actually worked</li>
     </ul>
 
@@ -596,12 +605,8 @@
   <section class="section">
     <div class="section-title"><span class="icon">🚀</span> Where to Start</div>
 
-    <h3>The Fast Lane — Pinokio</h3>
-    <p><a href="https://pinokio.computer/" style="color:var(--accent);">Pinokio</a> installs AI tools in one click. Perfect for testing ComfyUI without touching the command line.</p>
-    <ul class="feature-list">
-      <li><strong>ComfyUI</strong> — image generation</li>
-      <li><strong>wan2gp</strong> — optimizes VRAM for Wan 2.2 video generation, perfect first experience</li>
-    </ul>
+    <h3>The Fast Lane — Local AI Maker</h3>
+    <p><a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);">Local AI Maker</a> installs ComfyUI, llama.cpp, ffmpeg and the models of a template in one go, at versions tested together, without touching the command line — then generates a first post so you see the whole chain working. Free and open source (<a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent);">code on GitHub</a>).</p>
 
     <h3>The Pro Route — Manual Installation</h3>
     <p>Clone repos directly from GitHub for full control over versions, parameters, and optimizations.</p>
@@ -633,11 +638,20 @@
     <div class="section-label" style="margin-top:1.5rem">Go further — paid guides</div>
     <p style="font-size:.85rem;opacity:.75;margin:.25rem 0 .75rem">Each guide comes in HTML, PDF and a Markdown edition you can hand straight to your coding agent.</p>
 
+    <a href="https://github.com/Hentrax/local-ai-maker" class="link-card" target="_blank" rel="noopener">
+      <div class="card-icon icon-amber">🧩</div>
+      <div class="card-text">
+        <div class="card-title">Local AI Maker · free</div>
+        <div class="card-desc">Open-source app: installs the stack and turns one template into one publication on your GPU</div>
+      </div>
+      <div class="card-arrow">↗</div>
+    </a>
+
     <a href="https://localaisetup.gumroad.com/l/local-ai-pipeline" class="link-card" target="_blank" rel="noopener">
       <div class="card-icon icon-purple">🛠️</div>
       <div class="card-text">
-        <div class="card-title">Core Guide · $39</div>
-        <div class="card-desc">The engine: local models on one ordinary GPU, the job queue, publishing, hardware</div>
+        <div class="card-title">Core Guide · $49</div>
+        <div class="card-desc">From one template to an automated account: templates that get seen, the job queue on one GPU, scheduled publishing</div>
       </div>
       <div class="card-arrow">↗</div>
     </a>
@@ -660,20 +674,12 @@
       <div class="card-arrow">↗</div>
     </a>
 
-    <a href="https://localaisetup.gumroad.com/l/local-ai-reach-playbook" class="link-card" target="_blank" rel="noopener">
-      <div class="card-icon icon-amber">📈</div>
-      <div class="card-text">
-        <div class="card-title">Reach Playbook · $19</div>
-        <div class="card-desc">What actually gets seen, prompt-template rules, and the feedback loop behind ~60k views a month</div>
-      </div>
-      <div class="card-arrow">↗</div>
-    </a>
 
     <a href="https://localaisetup.gumroad.com/l/local-ai-complete-bundle" class="link-card" target="_blank" rel="noopener">
       <div class="card-icon icon-purple">📦</div>
       <div class="card-text">
-        <div class="card-title">Complete Bundle · $129</div>
-        <div class="card-desc">All four guides, ~30% off</div>
+        <div class="card-title">Complete Bundle · $119</div>
+        <div class="card-desc">All three guides, ~25% off</div>
       </div>
       <div class="card-arrow">↗</div>
     </a>
@@ -682,7 +688,7 @@
 
   <footer class="footer">
     <p>Hardware links = Amazon affiliates · Price is the same for you<br>
-    Also available in <a href="guide-fr.html">French</a> · <a href="index.html">← Back to hub</a> · Updated November 2026</p>
+    Also available in <a href="guide-fr.html">French</a> · <a href="index.html">← Back to hub</a> · Updated December 2026</p>
   </footer>
 
 </div>
