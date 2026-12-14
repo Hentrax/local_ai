@@ -250,6 +250,11 @@
     <p>Tout ce que j'utilise pour générer images, vidéos et textes sur ma propre machine — zéro Cloud, zéro abonnement, zéro censure.</p>
   </header>
 
+  <div class="callout" style="margin-bottom:2rem;border-color:var(--accent)">
+    <strong>✦ Le raccourci : Local AI Maker</strong> — une application Windows gratuite et open source qui installe tout ce que décrit ce guide (ComfyUI, llama.cpp, ffmpeg, les modèles) aux versions testées, puis transforme un template prêt à l'emploi en vraie publication sur votre GPU : légende, image, vidéo de 15 secondes avec le son, musique. Elle ne publie jamais rien. <a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);font-weight:600">⬇ La télécharger — gratuit</a> · <a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent)">code source sur GitHub</a>. Envie de comprendre chaque brique ? L'installation manuelle suit.
+  </div>
+
+
 
   <!-- POURQUOI -->
   <section class="section">
@@ -417,11 +422,11 @@
     <p>Ce que j'ai automatisé dans mon workflow :</p>
     <ul class="feature-list">
       <li><strong>Génération de contenu</strong> — un seul appel LLM renvoie tous les prompts du post (légende, image, mouvement, musique) → génération ComfyUI</li>
-      <li><strong>Post-production</strong> — voix TTS, musique de fond, sous-titres karaoké, reels multi-plans (une image par paragraphe, avec transitions)</li>
+      <li><strong>Post-production</strong> — musique de fond, boucles sans couture, carrousels assemblés avec leur texte</li>
       <li><strong>Publication</strong> — scheduling, multi-comptes, formats adaptés par plateforme, publication sur Instagram, Facebook et Threads depuis le même payload — posts, carousels, reels et Stories, y compris une publication en Story seule</li>
       <li><strong>Veille</strong> — sources collectées, articles d'un même événement regroupés en un sujet, une publication par événement, des suites quand l'actualité bouge</li>
-      <li><strong>Histoire feuilleton</strong> — un compte fictif piloté comme une série : chaque post est le chapitre suivant, la mémoire du monde est conservée entre les épisodes (arc, scène et mise à jour du lore, canon décidé à la mise en file), et les thèmes du public tirés des commentaires orientent la scène suivante</li>
-      <li><strong>Story Studio</strong> — le versant vidéo du feuilleton : chaque décor et chaque objet reçoit une image de référence, validée une fois puis réutilisée par toutes les scènes, si bien que le même bar et le même couloir reviennent d'un épisode à l'autre ; chaque scène devient une vidéo de 15 secondes au style amateur par défaut, jusqu'à quatre quand le moment l'exige</li>
+      <li><strong>Histoire feuilleton</strong> — un compte fictif piloté comme une série : chaque post est le chapitre suivant, la mémoire du monde est conservée entre les épisodes, un arc et un plan pour chaque semaine, et un contrôle de cohérence avant tout envoi</li>
+      <li><strong>Les mêmes lieux et visages</strong> — le versant vidéo du feuilleton : chaque décor et chaque objet reçoit une image de référence, validée une fois puis réutilisée par toutes les scènes, si bien que le même bar et le même couloir reviennent d'un épisode à l'autre ; chaque scène devient une vidéo de 15 secondes au style amateur par défaut, jusqu'à quatre quand le moment l'exige</li>
 
       <li><strong>Retour de performance</strong> — les vues de chaque post sont rattachées à la version exacte du template de prompt qui l'a écrit, pour que les templates progressent d'après ce qui a vraiment marché</li>
     </ul>
@@ -450,12 +455,8 @@
   <section class="section">
     <div class="section-title"><span class="icon">🚀</span> Par où commencer ?</div>
 
-    <h3>La voie rapide — Pinokio</h3>
-    <p><a href="https://pinokio.computer/" style="color:var(--accent);">Pinokio</a> installe les outils IA en un clic. Idéal pour tester ComfyUI sans toucher à une ligne de commande.</p>
-    <ul class="feature-list">
-      <li><strong>ComfyUI</strong> — génération d'images</li>
-      <li><strong>wan2gp</strong> — optimise la VRAM pour les générations vidéo Wan 2.2, parfait pour débuter</li>
-    </ul>
+    <h3>La voie rapide — Local AI Maker</h3>
+    <p><a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);">Local AI Maker</a> installe d'un coup ComfyUI, llama.cpp, ffmpeg et les modèles d'un template, aux versions testées ensemble, sans ligne de commande — puis génère une première publication pour voir toute la chaîne fonctionner. Gratuit et open source (<a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent);">code sur GitHub</a>).</p>
 
     <h3>La voie pro — Installation manuelle</h3>
     <p>Clonez les dépôts directement depuis GitHub pour un contrôle total sur les versions et les optimisations.</p>

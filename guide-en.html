@@ -400,6 +400,11 @@
     <p>Everything I use to generate images, video, and text on my own machine — with zero cloud, zero subscription, and zero censorship.</p>
   </header>
 
+  <div class="callout" style="margin-bottom:2rem;border-color:var(--accent)">
+    <strong>✦ The shortcut: Local AI Maker</strong> — a free, open-source Windows app that installs everything this guide describes (ComfyUI, llama.cpp, ffmpeg, the models) at tested versions, then turns a ready-made template into a real post on your GPU: caption, image, 15-second video with sound, music. It never posts anywhere. <a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);font-weight:600">⬇ Download it — free</a> · <a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent)">source code on GitHub</a>. Prefer to understand each piece? The manual setup follows.
+  </div>
+
+
 
   <!-- WHY LOCAL -->
   <section class="section">
@@ -567,11 +572,11 @@
     <p>What I've automated in my workflow:</p>
     <ul class="feature-list">
       <li><strong>Content generation</strong> — one LLM call returns every prompt the post needs (caption, image, motion, music) → ComfyUI generation</li>
-      <li><strong>Post-production</strong> — TTS voice-over, background music, karaoke subtitles, multi-shot reels (one image per paragraph, with transitions)</li>
+      <li><strong>Post-production</strong> — background music, seamless loops, carousels assembled with their text</li>
       <li><strong>Publishing</strong> — scheduling, multi-account management, platform-adapted formats, posting to Instagram, Facebook and Threads from the same payload — posts, carousels, reels and Stories, including a Story-only publication</li>
       <li><strong>News monitoring</strong> — sources scraped, articles about the same event grouped into one topic, one post per event, follow-ups when the story moves</li>
-      <li><strong>Serialized storytelling</strong> — a fictional account run as a serial: each post is the next chapter, with the world's memory kept between episodes (arc, scene and lore-update passes, canon decided at publish time), and audience themes pulled from comments steer the next scene</li>
-      <li><strong>Story Studio</strong> — the video side of the serial: every set and object gets a reference image, validated once and reused by every scene, so the same bar and the same corridor come back episode after episode; each scene becomes one 15-second amateur-style video by default, up to four when the moment needs it</li>
+      <li><strong>Serialized storytelling</strong> — a fictional account run as a serial: each post is the next chapter, with the world's memory kept between episodes, an arc and a plan for each week, and a coherence check before anything is sent</li>
+      <li><strong>The same places and faces</strong> — the video side of the serial: every set and object gets a reference image, validated once and reused by every scene, so the same bar and the same corridor come back episode after episode; each scene becomes one 15-second amateur-style video by default, up to four when the moment needs it</li>
 
       <li><strong>Performance feedback</strong> — each post's views are traced back to the exact version of the prompt template that wrote it, so templates improve from what actually worked</li>
     </ul>
@@ -600,12 +605,8 @@
   <section class="section">
     <div class="section-title"><span class="icon">🚀</span> Where to Start</div>
 
-    <h3>The Fast Lane — Pinokio</h3>
-    <p><a href="https://pinokio.computer/" style="color:var(--accent);">Pinokio</a> installs AI tools in one click. Perfect for testing ComfyUI without touching the command line.</p>
-    <ul class="feature-list">
-      <li><strong>ComfyUI</strong> — image generation</li>
-      <li><strong>wan2gp</strong> — optimizes VRAM for Wan 2.2 video generation, perfect first experience</li>
-    </ul>
+    <h3>The Fast Lane — Local AI Maker</h3>
+    <p><a href="https://github.com/Hentrax/local-ai-maker/releases/latest" style="color:var(--accent);">Local AI Maker</a> installs ComfyUI, llama.cpp, ffmpeg and the models of a template in one go, at versions tested together, without touching the command line — then generates a first post so you see the whole chain working. Free and open source (<a href="https://github.com/Hentrax/local-ai-maker" style="color:var(--accent);">code on GitHub</a>).</p>
 
     <h3>The Pro Route — Manual Installation</h3>
     <p>Clone repos directly from GitHub for full control over versions, parameters, and optimizations.</p>

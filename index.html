@@ -220,6 +220,22 @@
     .hw-grid { grid-template-columns: 1fr; }
     .lang-row { flex-direction: column; }
   }
+
+  /* Local AI Maker hero */
+  .lam { background: linear-gradient(160deg,#1c1640 0%,#17171b 55%); border:1px solid #3d3478; border-radius:20px; padding:1.4rem 1.25rem 1.25rem; margin-bottom:1rem; }
+  .lam-top { display:flex; align-items:center; gap:.75rem; }
+  .lam-logo { width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#8b7bff,#5a46e0); display:flex; align-items:center; justify-content:center; font-size:1.4rem; }
+  .lam-name { font-size:1.35rem; font-weight:700; letter-spacing:-.01em; }
+  .lam-tag { font-size:.72rem; color:var(--green); font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  .lam-pitch { font-size:1rem; margin:.9rem 0 1rem; line-height:1.5; }
+  .lam-shot { width:100%; border-radius:12px; border:1px solid var(--border); display:block; }
+  .lam-steps { list-style:none; margin:1rem 0; display:grid; gap:.55rem; }
+  .lam-steps li { display:flex; gap:.7rem; font-size:.88rem; }
+  .lam-steps b { flex-shrink:0; width:24px; height:24px; border-radius:50%; background:var(--accent-dim); color:#cfc8ff; font-size:.78rem; display:flex; align-items:center; justify-content:center; }
+  .lam-cta { display:block; text-align:center; background:var(--accent); color:#fff; font-weight:700; font-size:1rem; padding:.9rem 1rem; border-radius:12px; text-decoration:none; }
+  .lam-cta:hover { filter:brightness(1.1); }
+  .lam-req { font-size:.75rem; color:var(--muted); text-align:center; margin-top:.6rem; }
+  .lam-req a { color:var(--muted); }
 </style>
 </head>
 <body>
@@ -231,8 +247,25 @@
     <p>Images, video, LLMs — generated on my own machine.<br>No Cloud. No subscription. No censorship.</p>
   </header>
 
+  <!-- Local AI Maker -->
+  <section class="lam">
+    <div class="lam-top">
+      <div class="lam-logo">✦</div>
+      <div><div class="lam-name">Local AI Maker</div><div class="lam-tag">Free · open source · Windows</div></div>
+    </div>
+    <p class="lam-pitch">The whole local AI stack in one install — then a ready-made template becomes a real post on your own GPU: caption, image, 15-second video with sound, music.</p>
+    <img class="lam-shot" src="img/local-ai-maker-gallery.jpg" loading="lazy" alt="Local AI Maker gallery: a generated video">
+    <ul class="lam-steps">
+      <li><b>1</b><span><strong>Install.</strong> It checks your card and installs ComfyUI, llama.cpp and ffmpeg at tested versions. Nothing system-wide.</span></li>
+      <li><b>2</b><span><strong>Open a template.</strong> Free templates included; every model is downloaded and checked for you.</span></li>
+      <li><b>3</b><span><strong>Generate.</strong> One click, one publication in your folder. It never posts anywhere.</span></li>
+    </ul>
+    <a class="lam-cta" href="https://github.com/Hentrax/local-ai-maker/releases/latest" target="_blank" rel="noopener">⬇ Download Local AI Maker — free</a>
+    <p class="lam-req">Windows 11 · Nvidia RTX 40/50 with 12 GB+ · <a href="https://github.com/Hentrax/local-ai-maker" target="_blank" rel="noopener">source code on GitHub</a></p>
+  </section>
+
   <!-- Guide -->
-  <div class="section-label">Free setup guide</div>
+  <div class="section-label">Prefer to install by hand? Free setup guide</div>
 
   <div class="lang-row">
     <a href="guide-en.html" class="link-card">
@@ -257,14 +290,6 @@
   <div class="section-label">Go further — paid guides</div>
   <p style="font-size:.85rem;opacity:.75;margin:.25rem 0 .75rem">Each guide comes in HTML, PDF and a Markdown edition you can hand straight to your coding agent.</p>
 
-  <a href="https://github.com/Hentrax/local-ai-maker" class="link-card" target="_blank" rel="noopener">
-    <div class="card-icon icon-amber">🧩</div>
-    <div class="card-text">
-      <div class="card-title">Local AI Maker · free</div>
-      <div class="card-desc">Open-source app: installs the stack and turns one template into one publication on your GPU</div>
-    </div>
-    <div class="card-arrow">↗</div>
-  </a>
 
   <a href="https://localaisetup.gumroad.com/l/local-ai-pipeline" class="link-card" target="_blank" rel="noopener">
     <div class="card-icon icon-purple">🛠️</div>
